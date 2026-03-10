@@ -246,14 +246,15 @@ class TestBrowserDetection:
         chrome_path = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
         def fake_exists(self):
-            return str(self) == chrome_path
+            # Use Path comparison for OS-agnostic matching (handles / vs \ )
+            return self == Path(chrome_path)
 
         with (
             patch("notebooklm_tools.utils.cdp.platform.system", return_value="Darwin"),
             patch.object(Path, "exists", fake_exists),
         ):
             result = get_chrome_path()
-        assert result == chrome_path
+        assert result == str(Path(chrome_path))
 
     # ------------------------------------------------------------------
     # get_chrome_path — Linux

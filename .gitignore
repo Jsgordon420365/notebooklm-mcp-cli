@@ -40,6 +40,7 @@ htmlcov/
 # Misc
 .DS_Store
 *.log
+test_results.txt
 
 # Credentials
 cookies.txt
@@ -67,6 +68,7 @@ downloads/
 .claude/
 run*.notebooklm-py-analysis/
 *.code-workspace
+.agent/
 
 # Build artifacts
 *.mcpb
